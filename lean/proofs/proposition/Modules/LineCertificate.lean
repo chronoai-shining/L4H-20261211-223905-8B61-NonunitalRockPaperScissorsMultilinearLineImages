@@ -14,8 +14,83 @@ instance {n : ℕ} (es : List (Entry n)) (d : ℤ) (m : Fin n → Fin 3) :
   unfold validCoefficients
   infer_instance
 
-theorem evenSafe_certificate : ∀ m, validCoefficients evenSafe 0 m := by decide +kernel
-theorem charTwo_certificate : ∀ m, validCoefficients charTwo 2 m := by decide +kernel
+private theorem evenSafe_table : ∀ a b c d e : Fin 3,
+    validCoefficients evenSafe 0 ![a, b, c, d, e] := by
+  intro a b c
+  fin_cases a <;> fin_cases b <;> fin_cases c <;> decide +kernel
+
+theorem evenSafe_certificate (m : Fin 5 → Fin 3) : validCoefficients evenSafe 0 m := by
+  have hm : ![m 0, m 1, m 2, m 3, m 4] = m := by
+    ext i
+    fin_cases i <;> rfl
+  rw [← hm]
+  exact evenSafe_table _ _ _ _ _
+private theorem charTwo_row00 : ∀ c d e f : Fin 3,
+    validCoefficients charTwo 2 ![0, 0, c, d, e, f] := by
+  intro c
+  fin_cases c <;> decide +kernel
+
+private theorem charTwo_row01 : ∀ c d e f : Fin 3,
+    validCoefficients charTwo 2 ![0, 1, c, d, e, f] := by
+  intro c
+  fin_cases c <;> decide +kernel
+
+private theorem charTwo_row02 : ∀ c d e f : Fin 3,
+    validCoefficients charTwo 2 ![0, 2, c, d, e, f] := by
+  intro c
+  fin_cases c <;> decide +kernel
+
+private theorem charTwo_row10 : ∀ c d e f : Fin 3,
+    validCoefficients charTwo 2 ![1, 0, c, d, e, f] := by
+  intro c
+  fin_cases c <;> decide +kernel
+
+private theorem charTwo_row11 : ∀ c d e f : Fin 3,
+    validCoefficients charTwo 2 ![1, 1, c, d, e, f] := by
+  intro c
+  fin_cases c <;> decide +kernel
+
+private theorem charTwo_row12 : ∀ c d e f : Fin 3,
+    validCoefficients charTwo 2 ![1, 2, c, d, e, f] := by
+  intro c
+  fin_cases c <;> decide +kernel
+
+private theorem charTwo_row20 : ∀ c d e f : Fin 3,
+    validCoefficients charTwo 2 ![2, 0, c, d, e, f] := by
+  intro c
+  fin_cases c <;> decide +kernel
+
+private theorem charTwo_row21 : ∀ c d e f : Fin 3,
+    validCoefficients charTwo 2 ![2, 1, c, d, e, f] := by
+  intro c
+  fin_cases c <;> decide +kernel
+
+private theorem charTwo_row22 : ∀ c d e f : Fin 3,
+    validCoefficients charTwo 2 ![2, 2, c, d, e, f] := by
+  intro c
+  fin_cases c <;> decide +kernel
+
+private theorem charTwo_table : ∀ a b c d e f : Fin 3,
+    validCoefficients charTwo 2 ![a, b, c, d, e, f] := by
+  intro a b
+  fin_cases a <;> fin_cases b
+  · exact charTwo_row00
+  · exact charTwo_row01
+  · exact charTwo_row02
+  · exact charTwo_row10
+  · exact charTwo_row11
+  · exact charTwo_row12
+  · exact charTwo_row20
+  · exact charTwo_row21
+  · exact charTwo_row22
+
+
+theorem charTwo_certificate (m : Fin 6 → Fin 3) : validCoefficients charTwo 2 m := by
+  have hm : ![m 0, m 1, m 2, m 3, m 4, m 5] = m := by
+    ext i
+    fin_cases i <;> rfl
+  rw [← hm]
+  exact charTwo_table _ _ _ _ _ _
 
 def eigenvector {F : Type} [Field F] (w : F) : Vec F := ![1, w, w ^ 2]
 
